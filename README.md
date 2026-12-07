@@ -8,9 +8,9 @@ I chose the **Shuttle Stop Crowd Ranking** problem. A campus shuttle dispatcher 
 ### Why I chose this combination of problem and algorithm
 I picked the shuttle problem because taking the bus is a very realistic campus situation I have to deal with as well. The answer to the problem is also straight forward: the busiest stop should end up first. I chose Merge Sort over Quick Sort based on how they handle equivalent values. Using real crowd data, it is not uncommon for 2 stops to have the same crowd count, and I wanted those ties to come out in a fair, predictable order (merge sort) instead of depending on where a pivot happened to land (quick sort).
 ### Why Merge Sort fits this problem
--**It's stable:** When 2 stops have an equal crowd count, they stay in the order where they entered. I will ensure to add a tie (Downtown and Goodes Hall, both 42) to show this. 
--**It's speed is predictable:** Merge sort always runs in O(n logn) time, no matter the order of the input. Quick sort can slow down to O(n²) on already sorted data if the pivot was poorly chosen.
--**Easy to visualize:** Merge Sort repeatedly splits the list in half then merges small sorted groups back together. That pattern is easy to show with coloured bars, so a non-expert can watch and see how the list gets sorted 
+- **It's stable:** When 2 stops have an equal crowd count, they stay in the order where they entered. I will ensure to add a tie (Downtown and Goodes Hall, both 42) to show this. 
+- **It's speed is predictable:** Merge sort always runs in O(n logn) time, no matter the order of the input. Quick sort can slow down to O(n²) on already sorted data if the pivot was poorly chosen.
+- **Easy to visualize:** Merge Sort repeatedly splits the list in half then merges small sorted groups back together. That pattern is easy to show with coloured bars, so a non-expert can watch and see how the list gets sorted 
 
 ### Assumptions
 - Each stop has a name that is not blank, and a crowd count that is a whole number equal to, or above 0
