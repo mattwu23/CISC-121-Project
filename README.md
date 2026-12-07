@@ -41,4 +41,76 @@ Each stop appears as a labelled bar whose height is its crowd count. As the sort
 
 Below the visual, a short sentence explains each step in plain English. Ex. *"Compare Stauffer(25) with ARC (54). 54 is larger, so ARC goes first."* The user can move through the steps with **Previous** and **Next** buttons. When the sort finishes, the app shows final ranked table and a recommendation such as *"Send the extra shuttle to Goodes Hall (62 people)."*
 
+## Problem Breakdown & Computational Thinking
+### Decomposition
+1. **Get the input:** the user loads the sample stops from 'data/shuttle_stops.csv', generates a random set of stops, or types/edits stops directly in the table
+2. **Validate input:** check that every stop has a name, every crowd count is a whole number of 0 or more, and there are between 1-20 steps
+3. **Split:** Merge sort divides the list in half, then divides each half again, until every piece holds a single stop
+4. **Merge:** 2 sorted pieces are combined into 1 sorted piece by repeatedly comparing the front stop of each piece and taking the one with the larger crowd count
+5. **Record each step:** after every split, comparison, and merge, the app saves a snapshot of the list and which bars to highlight
+6. **Display steps:** each snapshot is drawn as a coloured bar chart with a one-sentence explanation, and the user moves through them with Previous and Next
+7. **Show result:** the app displays the final ranked table and recommends the most crowded stop for the extra shuttle
+
+### Pattern Recognition
+- **Splitting repeats:** the same "cut the list in half" is repeatedly applied until every piece has 1 stop. A list of one stop is already sorted, so that is where the splitting stops
+- **Compare and place repeats:** every merge does the same thing: look at front stop of left piece and the front stop of right piece, move the one with the larger crowd count into the result, and move forward in that piece
+- **Leftovers are copied:** when one piece runs out of stops, the rest of the other piece is already in order, so it is copied over as is
+- **The same merge is reused at every level:** merging 2 pieces of size 1 works exactly the same as merging the 2 final halves of the whole list
+- **Equal values follow one rule:** if 2 crowd counts are equal, the stop from the left piece always goes first. This repeated rule is what makes Merge Sort stable
+
+### Abstraction
+**Shown to the user:**
+- Each stop as a labelled bar, with height equal to its crowd count
+- Colours showing which halves are being merged, which 2 stops are being compared, and which part is already in order
+- A plain-English sentence explaining each step
+- The final ranked table and the shuttle recommendation
+- Clear error messages if the input is invalid
+
+**Hidden from the user:**
+- How the recursion works behind the scenes (Call stacks)
+- List index numbers and variable names
+- The temporary lists created while merging
+- How the step snapshots are stored in the code
+
+These details are hidden because a non-expert only needs to see which stops are being compared and why one goes first, not how Python keeps track of it. 
+
+### Algorithm Design (Input -> Process -> Output)
+**Input**
+- A table of stops entered in a Gradio 'Dataframe' (columns: 'stop_name', 'crowd_count'), filled from the CSV file, a "Generate random stops" button, or the user's own typing
+- Stored as a Python 'list' of 'dict's, ex. '{"stop_name": "Stauffer Library", "crowd_count": 35)'
+
+**Process**
+1. User clicks **Rank Stops**
+2. The app validates every row. If anything is wrong, it shows an error message naming the row and stops there
+3. My own 'merge_sort()' function sorts the stops from most to least crowded and records a snapshot at each step. No 'sorted()' or 'sort()' is used in the app
+
+**Output**
+- A bar chart showing the current step, coloured according to the legend above
+- A sentence explaining the current step
+- **Previous** and **Next** buttons to move through the steps, plus a "Step X of Y" counter
+- The final ranked table and a recommendation, ex. *"Send the extra shuttle to the ARC (62 people)"*
+
+### Flowchart
+
+'''mermaid
+flowchart TD
+  A([Start]) --> B[User loads sample CSV,<br/>generates random stops,<br/>or edits the table]
+    B --> C[User clicks 'Rank Stops']
+    C --> D{Is the input valid?<br/>names not blank,<br/>counts are whole numbers ≥ 0,<br/>1 to 20 stops}
+    D -- No --> E[Show error message<br/>naming the bad row] --> B
+    D -- Yes --> F[merge_sort the list]
+    F --> G{Does the list have<br/>1 stop or fewer?}
+    G -- Yes --> H[Return it, already sorted]
+    G -- No --> I[Split into left and right halves<br/>record a 'split' step]
+    I --> J[merge_sort the left half]
+    I --> K[merge_sort the right half]
+    J --> L[Merge: compare the front stops,<br/>take the larger count,<br/>if tied take the left one,<br/>record each comparison]
+    K --> L
+    L --> M[Record a 'merged' step]
+    M --> N{Is the whole list merged?}
+    N -- No --> L
+    N -- Yes --> O[Show the step-by-step bar chart<br/>with Previous / Next buttons]
+    O --> P[Show the final ranking table<br/>and 'Send the extra shuttle to ...']
+    P --> Q([End])
+'''
 
