@@ -92,9 +92,9 @@ These details are hidden because a non-expert only needs to see which stops are 
 
 ### Flowchart
 
-'''mermaid
+```mermaid
 flowchart TD
-  A([Start]) --> B[User loads sample CSV,<br/>generates random stops,<br/>or edits the table]
+    A([Start]) --> B[User loads sample CSV,<br/>generates random stops,<br/>or edits the table]
     B --> C[User clicks 'Rank Stops']
     C --> D{Is the input valid?<br/>names not blank,<br/>counts are whole numbers ≥ 0,<br/>1 to 20 stops}
     D -- No --> E[Show error message<br/>naming the bad row] --> B
@@ -112,5 +112,5 @@ flowchart TD
     N -- Yes --> O[Show the step-by-step bar chart<br/>with Previous / Next buttons]
     O --> P[Show the final ranking table<br/>and 'Send the extra shuttle to ...']
     P --> Q([End])
-'''
+```
 
