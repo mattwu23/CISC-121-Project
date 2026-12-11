@@ -42,7 +42,7 @@ Each stop appears as a labelled bar whose height is its crowd count. As the sort
 Below the visual, a short sentence explains each step in plain English. Ex. *"Compare Stauffer(25) with ARC (54). 54 is larger, so ARC goes first."* The user can move through the steps with **Previous** and **Next** buttons. When the sort finishes, the app shows final ranked table and a recommendation such as *"Send the extra shuttle to Goodes Hall (62 people)."*
 
 ## Demo
-https://github.com/user-attachments/assets/d7dd7c3b-b751-4f39-bf1d-bd36705a0dc3
+https://github.com/user-attachments/assets/2b286a8a-03ef-4345-93bf-b0ccaacb5529
 
 ## Problem Breakdown & Computational Thinking
 ### Decomposition
