@@ -46,7 +46,7 @@ https://github.com/user-attachments/assets/2b286a8a-03ef-4345-93bf-b0ccaacb5529
 
 ## Problem Breakdown & Computational Thinking
 ### Decomposition
-1. **Get the input:** the user loads the sample stops from 'shuttle_stops.csv' or types/edits stops directly in the table
+1. **Get the input:** the user loads the sample stops from 'shuttle_stops.csv,' generate random stops using the buttons or types/edits stops directly in the table
 2. **Validate input:** check that every stop has a name, every crowd count is a whole number of 0 or more, and there are between 1-20 stops
 3. **Split:** Merge sort divides the list in half, then divides each half again, until every piece holds a single stop
 4. **Merge:** 2 sorted pieces are combined into 1 sorted piece by repeatedly comparing the front stop of each piece and taking the one with the larger crowd count
@@ -126,22 +126,23 @@ https://cisc-121-project.onrender.com/
 
 ## Testing
 
-| # | Test | Input | Expected | Actual | Pass |
+| # | Test | Input | Expected | Pass |
 |---|---|---|---|---|---|
-| 1 | Tie (stability) | Downtown 42 entered before Goodes Hall 42 | Downtown stays ahead of Goodes Hall | | |
-| 2 | Single stop | 1 stop | Same stop returned, no split steps | | |
-| 3 | Already sorted | 90, 80, 70, 60 | Same order | | |
-| 4 | Reverse order | 10, 20, 30, 40 | 40, 30, 20, 10 | | |
-| 5 | All equal | Every count = 25 | Original order kept | | |
-| 6 | Random data | "Generate random stops" × 5 | Correct order every time | | |
-| 7 | Empty table | No stops | Error: "Please add at least one stop." | | |
-| 8 | Negative count | -5 | Error naming the row: "must be a whole number, 0 or more (got '-5')" | | |
-| 9 | Decimal count | 12.5 | Same error, naming the row | | |
-| 10 | Text count | "lots" | Same error, naming the row | | |
-| 11 | Blank name | Count but no name | Error: "Row X: the stop name is blank" | | |
-| 12 | Too many stops | 21 stops | Error: "Please use 20 or fewer stops (you have 21)." | | |
-| 13 | Wrong CSV columns | CSV with `name,count` | Error: "The first row of the CSV must be: stop_name, crowd_count" | | |
-| 14  | Empty or broken file | Empty CSV | Error: "Couldn't read that file. Please upload a CSV file" | | |
+| 1 | Tie (stability) | Downtown 42 entered before Goodes Hall 42 | Downtown stays ahead of Goodes Hall |✅|
+| 2 | Single stop | 1 stop | Same stop returned, no split steps |✅|
+| 3 | Already sorted | 90, 80, 70, 60 | Same order |✅|
+| 4 | Reverse order | 10, 20, 30, 40 | 40, 30, 20, 10 |✅|
+| 5 | All equal | Every count = 25 | Original order kept |✅|
+| 6 | Random data | "Generate random stops" × 5 | Correct order every time |✅|
+| 7 | Empty table | No stops | Error: "Please add at least one stop." |✅|
+| 8 | Negative count | -5 | Error naming the row: "must be a whole number, 0 or more (got '-5')" |✅|
+| 9 | Decimal count | 12.5 | Same error, naming the row |✅|
+| 10 | Text count | "lots" | Same error, naming the row |✅|
+| 11 | Blank name | Count but no name | Error: "Row X: the stop name is blank" |✅|
+| 12 | Too many stops | 21 stops | Error: "Please use 20 or fewer stops (you have 21)." |✅|
+| 13 | Wrong CSV columns | CSV with `count` | Error: "The first row of the CSV must be: stop_name, crowd_count" |✅|
+
+Test screenshots can be found in the CISC121 Project Tests folder attached in the Repo
 
 **Author:** Matthew Wu, CISC 121, Fall 2026
 **Sources:** CISC 121 course notes (the `merge` function follows the version taught in class); [Gradio documentation](https://www.gradio.app/docs); [VisuAlgo](https://visualgo.net/en/sorting) for visualization ideas.
