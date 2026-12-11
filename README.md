@@ -146,7 +146,8 @@ I tested typical data, edge cases, and invalid input. Each test has a screenshot
 
 Actual test screenshots can be found in the "screenshots" folder attached in the Repo
 
-**Author:** Matthew Wu, CISC 121, Fall 2026
-**Sources:** CISC 121 course notes (the `merge` function follows the version taught in class); [Gradio documentation](https://www.gradio.app/docs); [VisuAlgo](https://visualgo.net/en/sorting) for visualization ideas.
+## Author & Acknowledgement 
+- **Author:** Matthew Wu, CISC 121, Fall 2026
+- **Sources:** CISC 121 course notes (the `merge` function follows the version taught in class); [Gradio documentation](https://www.gradio.app/docs); [VisuAlgo](https://visualgo.net/en/sorting) for visualization ideas.
 - **Data:** The stop names are Queen's/Kingston locations, but the crowd counts are made up for demonstration.
 - **AI use:** I used Claude (Anthropic) and Gemini to help explain concepts (Merge Sort stability, Gradio, Git), help me understand and write the visuals, help with converting to render link and to help debug parts of the code. I reviewed and edited the code and README myself. 
