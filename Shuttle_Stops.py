@@ -8,7 +8,7 @@ Max_Stops = 20 #most stops allowed so animation stays presentable
 
 # folder this file lives in, so the sample CSV is found no matter where the app is started from (important on Render)
 App_Folder = os.path.dirname(os.path.abspath(__file__))
-Sample_File = os.path.join(App_Folder, "data", "shuttle_stops.csv")
+Sample_File = os.path.join(App_Folder, "shuttle_stops.csv")
 
 # names used by the "Generate random stops" button
 Random_Names = [
