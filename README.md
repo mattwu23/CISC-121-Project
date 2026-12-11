@@ -134,10 +134,10 @@ flowchart TD
 ```
    python3 app.py
 ```
-   On Windows, use `python Shuttle_Stops.py` if `python3` doesn't work.
+   On Windows, use `python app.py` if `python3` doesn't work.
 4. Open http://127.0.0.1:7860 in your browser.
 
-Keep `shuttle_stops.csv` in the same folder as `Shuttle_Stops.py`. The app loads it as the sample data when it opens.
+Keep `shuttle_stops.csv` in the same folder as `app.py`. The app loads it as the sample data when it opens.
 
 ## Render Link
 https://cisc-121-project.onrender.com/
