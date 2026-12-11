@@ -41,9 +41,12 @@ Each stop appears as a labelled bar whose height is its crowd count. As the sort
 
 Below the visual, a short sentence explains each step in plain English. Ex. *"Compare Stauffer(25) with ARC (54). 54 is larger, so ARC goes first."* The user can move through the steps with **Previous** and **Next** buttons. When the sort finishes, the app shows final ranked table and a recommendation such as *"Send the extra shuttle to Goodes Hall (62 people)."*
 
+## Demo
+https://github.com/user-attachments/assets/d7dd7c3b-b751-4f39-bf1d-bd36705a0dc3
+
 ## Problem Breakdown & Computational Thinking
 ### Decomposition
-1. **Get the input:** the user loads the sample stops from 'data/shuttle_stops.csv', generates a random set of stops, or types/edits stops directly in the table
+1. **Get the input:** the user loads the sample stops from 'shuttle_stops.csv' or types/edits stops directly in the table
 2. **Validate input:** check that every stop has a name, every crowd count is a whole number of 0 or more, and there are between 1-20 stops
 3. **Split:** Merge sort divides the list in half, then divides each half again, until every piece holds a single stop
 4. **Merge:** 2 sorted pieces are combined into 1 sorted piece by repeatedly comparing the front stop of each piece and taking the one with the larger crowd count
@@ -114,3 +117,33 @@ flowchart TD
     P --> Q([End])
 ```
 
+## Steps to Run
+1. pip install -r requirements.txt
+2. python3 Shuttle_Stops.py
+
+## Render Link
+https://cisc-121-project.onrender.com/
+
+## Testing
+
+| # | Test | Input | Expected | Actual | Pass |
+|---|---|---|---|---|---|
+| 1 | Tie (stability) | Downtown 42 entered before Goodes Hall 42 | Downtown stays ahead of Goodes Hall | | |
+| 2 | Single stop | 1 stop | Same stop returned, no split steps | | |
+| 3 | Already sorted | 90, 80, 70, 60 | Same order | | |
+| 4 | Reverse order | 10, 20, 30, 40 | 40, 30, 20, 10 | | |
+| 5 | All equal | Every count = 25 | Original order kept | | |
+| 6 | Random data | "Generate random stops" × 5 | Correct order every time | | |
+| 7 | Empty table | No stops | Error: "Please add at least one stop." | | |
+| 8 | Negative count | -5 | Error naming the row: "must be a whole number, 0 or more (got '-5')" | | |
+| 9 | Decimal count | 12.5 | Same error, naming the row | | |
+| 10 | Text count | "lots" | Same error, naming the row | | |
+| 11 | Blank name | Count but no name | Error: "Row X: the stop name is blank" | | |
+| 12 | Too many stops | 21 stops | Error: "Please use 20 or fewer stops (you have 21)." | | |
+| 13 | Wrong CSV columns | CSV with `name,count` | Error: "The first row of the CSV must be: stop_name, crowd_count" | | |
+| 14  | Empty or broken file | Empty CSV | Error: "Couldn't read that file. Please upload a CSV file" | | |
+
+**Author:** Matthew Wu, CISC 121, Fall 2026
+**Sources:** CISC 121 course notes (the `merge` function follows the version taught in class); [Gradio documentation](https://www.gradio.app/docs); [VisuAlgo](https://visualgo.net/en/sorting) for visualization ideas.
+- **Data:** The stop names are Queen's/Kingston locations, but the crowd counts are made up for demonstration.
+- **AI use:** I used Claude (Anthropic) and Gemini to help explain concepts (Merge Sort stability, Gradio, Git), help me understand and write the visuals, help with converting to render link and to help debug parts of the code. I reviewed and edited the code and README myself. 
