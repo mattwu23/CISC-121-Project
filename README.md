@@ -39,7 +39,7 @@ Each stop appears as a labelled bar whose height is its crowd count. As the sort
 |🟦 Blue | Stops that have been **merged into the correct order** for this step|
 |🟥 Red | The stops **not involved** in the current step|
 
-Below the visual, a short sentence explains each step in plain English. Ex. *"Compare Stauffer(25) with ARC (54). 54 is larger, so ARC goes first."* The user can move through the steps with **Previous** and **Next** buttons. When the sort finishes, the app shows final ranked table and a recommendation such as *"Send the extra shuttle to Goodes Hall (62 people)."*
+Below the visual, a short sentence explains each step in plain English. Ex. *"Compare Stauffer(25) with ARC (54). 54 is larger, so ARC goes first."* The user can move through the steps with **Previous** and **Next** buttons. When the sort finishes, the app shows final ranked table and a recommendation such as *"Send the extra shuttle to the ARC (54 people)."*
 
 ## Demo
 https://github.com/user-attachments/assets/2b286a8a-03ef-4345-93bf-b0ccaacb5529
@@ -79,37 +79,37 @@ These details are hidden because a non-expert only needs to see which stops are 
 
 ### Algorithm Design (Input -> Process -> Output)
 **Input**
-- A table of stops entered in a Gradio `Dataframe`(columns: 'stop_name', 'crowd_count'), filled from the CSV file, a "Generate random stops" button, or the user's own typing
-- Stored as a Python `list` of `dict`s ex. '{"stop_name": "Stauffer Library", "crowd_count": 35)'
+- A table of stops entered in a Gradio `Dataframe`(columns: `stop_name`, `crowd_count`), filled from the CSV file, a "Generate random stops" button, or the user's own typing
+- Stored as a Python `list` of `dict`s ex. `{"stop_name": "Stauffer Library", "crowd_count": 25)`
 
 **Process**
 1. User clicks **Rank Stops**
 2. The app validates every row. If anything is wrong, it shows an error message naming the row and stops there
-3. My own `merge_sort()` function sorts the stops from most to least crowded and records a snapshot at each step. No 'sorted()`or 'sort()`is used in the app
+3. My own `merge_sort()` function sorts the stops from most to least crowded and records a snapshot at each step. No `sorted()`or `sort()`is used in the app
 
 **Output**
 - A bar chart showing the current step, coloured according to the legend above
 - A sentence explaining the current step
 - **Previous** and **Next** buttons to move through the steps, plus a "Step X of Y" counter
-- The final ranked table and a recommendation, ex. *"Send the extra shuttle to the ARC (62 people)"*
+- The final ranked table and a recommendation, ex. *"Send the extra shuttle to the ARC (54 people)"*
 
 ### Flowchart
 
 ```mermaid
 flowchart TD
-    A([Start]) --> B[User loads sample CSV,<br/>generates random stops,<br/>or edits the table]
+    A([Start]) --> B[User loads sample CSV,<br/>generates random stops,<br/>uploads a CSV,<br/>or edits the table]
     B --> C[User clicks 'Rank Stops']
     C --> D{Is the input valid?<br/>names not blank,<br/>counts are whole numbers ≥ 0,<br/>1 to 20 stops}
     D -- No --> E[Show error message<br/>naming the bad row] --> B
     D -- Yes --> F[merge_sort the list]
     F --> G{Does the list have<br/>1 stop or fewer?}
     G -- Yes --> H[Return it, already sorted]
-    G -- No --> I[Split into left and right halves<br/>record a 'split`step]
+    G -- No --> I[Split into left and right halves<br/>record a `split`step]
     I --> J[merge_sort the left half]
     I --> K[merge_sort the right half]
     J --> L[Merge: compare the front stops,<br/>take the larger count,<br/>if tied take the left one,<br/>record each comparison]
     K --> L
-    L --> M[Record a 'merged`step]
+    L --> M[Record a `merged`step]
     M --> N{Is the whole list merged?}
     N -- No --> L
     N -- Yes --> O[Show the step-by-step bar chart<br/>with Previous / Next buttons]
