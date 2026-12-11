@@ -117,9 +117,27 @@ flowchart TD
     P --> Q([End])
 ```
 
-## Steps to Run
-1. pip install -r requirements.txt
-2. python3 Shuttle_Stops.py
+## Steps to Run (Local)
+
+**Requirements:** Python 3.10 or newer. The packages are listed in `requirements.txt` (`gradio` and `pandas`).
+
+1. Download the project:
+```
+   git clone https://github.com/mattwu23/CISC-121-Project.git
+   cd CISC-121-Project
+```
+2. Install the packages:
+```
+   pip install -r requirements.txt
+```
+3. Run the app:
+```
+   python3 Shuttle_Stops.py
+```
+   On Windows, use `python Shuttle_Stops.py` if `python3` doesn't work.
+4. Open http://127.0.0.1:7860 in your browser.
+
+Keep `shuttle_stops.csv` in the same folder as `Shuttle_Stops.py`. The app loads it as the sample data when it opens.
 
 ## Render Link
 https://cisc-121-project.onrender.com/
@@ -150,4 +168,4 @@ Actual test screenshots can be found in the "screenshots" folder attached in the
 - **Author:** Matthew Wu, CISC 121, Fall 2026
 - **Sources:** CISC 121 course notes (the `merge` function follows the version taught in class); [Gradio documentation](https://www.gradio.app/docs); [VisuAlgo](https://visualgo.net/en/sorting) for visualization ideas.
 - **Data:** The stop names are Queen's/Kingston locations, but the crowd counts are made up for demonstration.
-- **AI use:** I used Claude (Anthropic) and Gemini to help explain concepts (Merge Sort stability, Gradio, Git), help me understand and write the visuals, help with converting to render link and to help debug parts of the code. I reviewed and edited the code and README myself. 
+- **AI use:** I used Claude (Anthropic) and Gemini to help explain concepts (Merge Sort stability, Gradio, Git), help me understand and write the visuals, help with converting to render link and to help debug parts of the code. AI was also used just to clean up the formatting of my README file. I reviewed and edited the code and README myself. 
