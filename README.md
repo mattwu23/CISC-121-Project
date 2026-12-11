@@ -132,7 +132,7 @@ flowchart TD
 ```
 3. Run the app:
 ```
-   python3 Shuttle_Stops.py
+   python3 app.py
 ```
    On Windows, use `python Shuttle_Stops.py` if `python3` doesn't work.
 4. Open http://127.0.0.1:7860 in your browser.
