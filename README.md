@@ -142,7 +142,7 @@ https://cisc-121-project.onrender.com/
 | 12 | Too many stops | 21 stops | Error: "Please use 20 or fewer stops (you have 21)." |✅|
 | 13 | Wrong CSV columns | CSV with `count` | Error: "The first row of the CSV must be: stop_name, crowd_count" |✅|
 
-Test screenshots can be found in the CISC121 Project Tests folder attached in the Repo
+Test screenshots can be found in the "screenshots" folder attached in the Repo
 
 **Author:** Matthew Wu, CISC 121, Fall 2026
 **Sources:** CISC 121 course notes (the `merge` function follows the version taught in class); [Gradio documentation](https://www.gradio.app/docs); [VisuAlgo](https://visualgo.net/en/sorting) for visualization ideas.
