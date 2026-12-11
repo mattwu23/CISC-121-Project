@@ -44,7 +44,7 @@ Below the visual, a short sentence explains each step in plain English. Ex. *"Co
 ## Problem Breakdown & Computational Thinking
 ### Decomposition
 1. **Get the input:** the user loads the sample stops from 'data/shuttle_stops.csv', generates a random set of stops, or types/edits stops directly in the table
-2. **Validate input:** check that every stop has a name, every crowd count is a whole number of 0 or more, and there are between 1-20 steps
+2. **Validate input:** check that every stop has a name, every crowd count is a whole number of 0 or more, and there are between 1-20 stops
 3. **Split:** Merge sort divides the list in half, then divides each half again, until every piece holds a single stop
 4. **Merge:** 2 sorted pieces are combined into 1 sorted piece by repeatedly comparing the front stop of each piece and taking the one with the larger crowd count
 5. **Record each step:** after every split, comparison, and merge, the app saves a snapshot of the list and which bars to highlight
