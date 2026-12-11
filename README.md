@@ -6,28 +6,28 @@ I chose the **Shuttle Stop Crowd Ranking** problem. A campus shuttle dispatcher 
 
 ## Chosen Algorithm: Merge Sort
 ### Why I chose this combination of problem and algorithm
-I picked the shuttle problem because taking the bus is a very realistic campus situation I have to deal with as well. The answer to the problem is also straight forward: the busiest stop should end up first. I chose Merge Sort over Quick Sort based on how they handle equivalent values. Using real crowd data, it is not uncommon for 2 stops to have the same crowd count, and I wanted those ties to come out in a fair, predictable order (merge sort) instead of depending on where a pivot happened to land (quick sort).
+I picked the shuttle problem because taking the bus is a very realistic campus situation I have to deal with as well. The answer to the problem is also straightforward: the busiest stop should end up first. I chose Merge Sort over Quick Sort based on how they handle equivalent values. Using real crowd data, it is not uncommon for 2 stops to have the same crowd count, and I wanted those ties to come out in a fair, predictable order (merge sort) instead of depending on where a pivot happened to land (quick sort).
 ### Why Merge Sort fits this problem
-- **It's stable:** When 2 stops have an equal crowd count, they stay in the order where they entered. I will ensure to add a tie (Downtown and Goodes Hall, both 42) to show this. 
-- **It's speed is predictable:** Merge sort always runs in O(n logn) time, no matter the order of the input. Quick sort can slow down to O(n²) on already sorted data if the pivot was poorly chosen.
+- **It's stable:** When 2 stops have an equal crowd count, they stay in the order they were entered. The sample data includes a tie (Downtown and Goodes Hall, both 42) to show this. 
+- **Its speed is predictable:** Merge sort always runs in O(n log n) time, no matter the order of the input. Quick sort can slow down to O(n²) on already sorted data if the pivot was poorly chosen.
 - **Easy to visualize:** Merge Sort repeatedly splits the list in half then merges small sorted groups back together. That pattern is easy to show with coloured bars, so a non-expert can watch and see how the list gets sorted 
 
 ### Assumptions
 - Each stop has a name that is not blank, and a crowd count that is a whole number equal to, or above 0
 - The list has between 1-20 stops, so every step stays readable on screen
 - Stops are ranked in **descending** order, with the most crowded stop first
-- Data stored as a Python 'list' of 'dict's
+- Data stored as a Python `list` of `dict`s
 
 ### Preconditions and how the app checks them
 Merge Sort doesn't need the data to be sorted beforehand, so the user can enter stops in any order. The app does check that the input is valid before sorting:
 | Precondition | How the app enforces it |
 |--|--|
 | Data does not need to be pre-sorted | No check needed. Merge Sort works on any order.| 
-|Crowd count is a whole number >=0 | Every row is checked before sorting. Negative, decimal, or non-numeric counts show an error message and names the row|
-| Stop name is not blank| Check before sorting. Blank names show an error message that names the row.|
+|Crowd count is a whole number >=0 | Every row is checked before sorting. Negative, decimal, or non-numeric counts show an error message that names the row|
+| Stop name is not blank| Checked before sorting. Blank names show an error message that names the row.|
 | Between 1-20 stops| An empty list or a list over 20 stops is rejected with a message explaining the limit.|
 
-The sort only runs once all the checks pass, so the algorithm never received bad data.
+The sort only runs once all the checks pass, so the algorithm never receives bad data.
 
 ### What the user sees during the simulation
 Each stop appears as a labelled bar whose height is its crowd count. As the sort runs, the bars change colour to show what is happening:
@@ -46,7 +46,7 @@ https://github.com/user-attachments/assets/2b286a8a-03ef-4345-93bf-b0ccaacb5529
 
 ## Problem Breakdown & Computational Thinking
 ### Decomposition
-1. **Get the input:** the user loads the sample stops from 'shuttle_stops.csv,' generate random stops using the buttons or types/edits stops directly in the table
+1. **Get the input:** the user loads the sample stops from `shuttle_stops.csv,` generate random stops using the buttons, uploads their own CSV file, or types/edits stops directly in the table
 2. **Validate input:** check that every stop has a name, every crowd count is a whole number of 0 or more, and there are between 1-20 stops
 3. **Split:** Merge sort divides the list in half, then divides each half again, until every piece holds a single stop
 4. **Merge:** 2 sorted pieces are combined into 1 sorted piece by repeatedly comparing the front stop of each piece and taking the one with the larger crowd count
@@ -79,13 +79,13 @@ These details are hidden because a non-expert only needs to see which stops are 
 
 ### Algorithm Design (Input -> Process -> Output)
 **Input**
-- A table of stops entered in a Gradio 'Dataframe' (columns: 'stop_name', 'crowd_count'), filled from the CSV file, a "Generate random stops" button, or the user's own typing
-- Stored as a Python 'list' of 'dict's, ex. '{"stop_name": "Stauffer Library", "crowd_count": 35)'
+- A table of stops entered in a Gradio `Dataframe`(columns: 'stop_name', 'crowd_count'), filled from the CSV file, a "Generate random stops" button, or the user's own typing
+- Stored as a Python `list` of `dict`s ex. '{"stop_name": "Stauffer Library", "crowd_count": 35)'
 
 **Process**
 1. User clicks **Rank Stops**
 2. The app validates every row. If anything is wrong, it shows an error message naming the row and stops there
-3. My own 'merge_sort()' function sorts the stops from most to least crowded and records a snapshot at each step. No 'sorted()' or 'sort()' is used in the app
+3. My own `merge_sort()` function sorts the stops from most to least crowded and records a snapshot at each step. No 'sorted()`or 'sort()`is used in the app
 
 **Output**
 - A bar chart showing the current step, coloured according to the legend above
@@ -104,12 +104,12 @@ flowchart TD
     D -- Yes --> F[merge_sort the list]
     F --> G{Does the list have<br/>1 stop or fewer?}
     G -- Yes --> H[Return it, already sorted]
-    G -- No --> I[Split into left and right halves<br/>record a 'split' step]
+    G -- No --> I[Split into left and right halves<br/>record a 'split`step]
     I --> J[merge_sort the left half]
     I --> K[merge_sort the right half]
     J --> L[Merge: compare the front stops,<br/>take the larger count,<br/>if tied take the left one,<br/>record each comparison]
     K --> L
-    L --> M[Record a 'merged' step]
+    L --> M[Record a 'merged`step]
     M --> N{Is the whole list merged?}
     N -- No --> L
     N -- Yes --> O[Show the step-by-step bar chart<br/>with Previous / Next buttons]
@@ -126,23 +126,25 @@ https://cisc-121-project.onrender.com/
 
 ## Testing
 
-| # | Test | Input | Expected | Pass |
-|---|---|---|---|---|---|
-| 1 | Tie (stability) | Downtown 42 entered before Goodes Hall 42 | Downtown stays ahead of Goodes Hall |✅|
-| 2 | Single stop | 1 stop | Same stop returned, no split steps |✅|
-| 3 | Already sorted | 90, 80, 70, 60 | Same order |✅|
-| 4 | Reverse order | 10, 20, 30, 40 | 40, 30, 20, 10 |✅|
-| 5 | All equal | Every count = 25 | Original order kept |✅|
-| 6 | Random data | "Generate random stops" × 5 | Correct order every time |✅|
-| 7 | Empty table | No stops | Error: "Please add at least one stop." |✅|
-| 8 | Negative count | -5 | Error naming the row: "must be a whole number, 0 or more (got '-5')" |✅|
-| 9 | Decimal count | 12.5 | Same error, naming the row |✅|
-| 10 | Text count | "lots" | Same error, naming the row |✅|
-| 11 | Blank name | Count but no name | Error: "Row X: the stop name is blank" |✅|
-| 12 | Too many stops | 21 stops | Error: "Please use 20 or fewer stops (you have 21)." |✅|
-| 13 | Wrong CSV columns | CSV with `count` | Error: "The first row of the CSV must be: stop_name, crowd_count" |✅|
+I tested typical data, edge cases, and invalid input. Each test has a screenshot in the `screenshots` folder.
 
-Test screenshots can be found in the "screenshots" folder attached in the Repo
+| # | Test | Input | Expected | Actual | Pass | Screenshot |
+|---|---|---|---|---|---|---|
+| 1 | Typical data + tie (stability) | Sample stops (10), with Downtown 42 entered before Goodes Hall 42 | ARC (54) first, Victoria Hall (12) last; Downtown stays ahead of Goodes Hall | Ranked ARC (54) first and Victoria Hall (12) last. Downtown was 3rd and Goodes Hall 4th, so the tie kept its original order. App recommended ARC (54 people). | ✅ | [Test1](screenshots/Test1.png) |
+| 2 | Single stop | Stauffer Library, 25 | Same stop returned, no split steps | Only 2 steps (start and done), no splits. Ranked Stauffer Library 1st and recommended it (25 people). | ✅ | [Test2](screenshots/Test2.png) |
+| 3 | Already sorted | 90, 80, 70, 60, 50, 40 | Same order | Final order stayed 90, 80, 70, 60, 50, 40 (19 steps). Recommended Stauffer Library (90 people). | ✅ | [Test3](screenshots/Test3.png) |
+| 4 | Reverse order | 10, 20, 30, 40, 50, 60 | 60, 50, 40, 30, 20, 10 | Final order was 60, 50, 40, 30, 20, 10 (21 steps). Recommended West Campus (60 people). | ✅ | [Test4](screenshots/Test4.png) |
+| 5 | All equal | 6 stops, every count = 25 | Original order kept | Order stayed Stauffer Library, ARC, Downtown, Mac-Corry Hall, Goodes Hall, West Campus, the same as entered. | ✅ | [Test5](screenshots/Test5.png) |
+| 6 | Random data | "Generate random stops" (9 stops) | Correct descending order | Ranked 63, 54, 48, 31, 30, 28, 11, 10, 4 with Botterell Hall (63) first, which is correct. | ✅ | [Test6](screenshots/Test6.png) |
+| 7 | Empty table | No stops | Error: "Please add at least one stop." | Error popup: "Please add at least one stop." The sort did not run. | ✅ | [Test7](screenshots/Test7.png) |
+| 8 | Negative count | Stauffer Library = -5 (row 1) | Error naming the row | Error popup: "Row 1 (Stauffer Library): the crowd count must be a whole number, 0 or more (got '-5')." | ✅ | [Test8](screenshots/Test8.png) |
+| 9 | Decimal count | Mac-Corry Hall = 38.5 (row 4) | Error naming the row | Error popup: "Row 4 (Mac-Corry Hall): the crowd count must be a whole number, 0 or more (got '38.5')." | ✅ | [Test9](screenshots/Test9.png) |
+| 10 | Text count | West Campus = "a lot" (row 6) | Error naming the row | Error popup: "Row 6 (West Campus): the crowd count must be a whole number, 0 or more (got 'a lot')." | ✅ | [Test10](screenshots/Test10.png) |
+| 11 | Blank name | Row 6 has a count (47) but no name | Error: "Row X: the stop name is blank" | Error popup: "Row 6: the stop name is blank" | ✅ | [Test11](screenshots/Test11.png) |
+| 12 | Too many stops | 21 stops | Error: "Please use 20 or fewer stops (you have 21)." | Error popup: "Please use 20 or fewer stops (you have 21)." | ✅ | [Test12](screenshots/Test12.png) |
+| 13 | Wrong CSV columns | CSV with header `stop_name,count` | Error: "The first row of the CSV must be: stop_name, crowd_count" | The app gave the error "The first row of the CSV must be: stop_name, crowd_count" | ✅ | [Test13](screenshots/Test13.png) |
+
+Actual test screenshots can be found in the "screenshots" folder attached in the Repo
 
 **Author:** Matthew Wu, CISC 121, Fall 2026
 **Sources:** CISC 121 course notes (the `merge` function follows the version taught in class); [Gradio documentation](https://www.gradio.app/docs); [VisuAlgo](https://visualgo.net/en/sorting) for visualization ideas.
